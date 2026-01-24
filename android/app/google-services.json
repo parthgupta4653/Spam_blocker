@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "716171164277",
+    "project_id": "spamcallblocker-1ff4d",
+    "storage_bucket": "spamcallblocker-1ff4d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:716171164277:android:ef62f672ff025da2c5563c",
+        "android_client_info": {
+          "package_name": "com.example.spam_blocker"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCT4aRlP9g-0A4isjYEG5a21Yk3R8nYpsY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
