@@ -1,132 +1,68 @@
+# Spam Call Blocker
 
-📵 Spam Blocker
-===============
+An Android application developed as part of a team project for the Indian Army to automatically identify and block incoming calls from centrally flagged phone numbers.
 
-A cross-platform mobile application built using **Flutter**, with native **Kotlin** integration, designed to block spam calls using a real-time synced and locally cached list of blocked numbers. The app also allows users to report suspicious numbers, which can be reviewed by an admin. Admins can manage authorized devices and update the spam list via Firebase.
+The application is built using Flutter, with native Kotlin integration for call screening and background blacklist synchronization.
 
-🚀 Features
------------
-- 📱 Built with Flutter for cross-platform support (Android).
-- 📞 Native Android call-blocking using Kotlin.
-- 🔐 Device-level authentication using unique device ID.
-- ☁️ Firebase integration for real-time database, authentication, and storage.
-- 🚨 User reporting of suspicious numbers.
-- 🛠️ Admin panel to authorize devices and manage blocked numbers.
+## Features
 
-🛠️ Installation & Setup
-------------------------
+- Automatic blocking of flagged incoming calls using Android's `CallScreeningService`.
+- Locally cached blocklist for offline call screening.
+- Incremental blacklist synchronization using backend APIs and Firebase Cloud Messaging.
+- Device registration, authorization and session management.
+- Reporting suspicious phone numbers and tracking report status.
+- Call history and user profile management.
 
-✅ Prerequisites
-- Flutter SDK
-- Android Studio (for Android emulators and native Kotlin integration)
-- Firebase project setup (with Firestore & Firebase Authentication)
-- Git
+## Implementation
 
-🔧 Flutter Installation
+The application maintains a local copy of the centrally managed blocklist. Incoming calls are screened against this list using Android's native call-screening service, eliminating the need for a network request during each call.
 
-> Follow the instructions below based on your operating system.
+Firebase Cloud Messaging notifies the application when the blocklist is updated, triggering synchronization with the backend.
 
-Windows:
-1. Download Flutter SDK: https://docs.flutter.dev/get-started/install/windows
-2. Extract the zip and add the `flutter/bin` folder to your `PATH`.
-3. Run: `flutter doctor`
-4. Install required dependencies and Android Studio when prompted.
+Flutter handles the application interface and user workflows, while Kotlin handles native Android functionality, including call screening, call log access and background synchronization.
 
-Linux / macOS:
-```bash
-git clone https://github.com/flutter/flutter.git -b stable
-export PATH="$PATH:`pwd`/flutter/bin"
-flutter doctor
+## Project Structure
+
+```text
+Spam_blocker/
+├── lib/
+│   ├── main.dart
+│   ├── api/
+│   │   ├── backend_service.dart
+│   │   ├── local_storage_service.dart
+│   │   └── permissions.dart
+│   ├── screens/
+│   │   ├── auth/
+│   │   └── main/
+│   ├── notifiers/
+│   └── utils/
+├── android/
+│   └── app/src/main/kotlin/
+│       └── com/example/spam_blocker/
+│           ├── MainActivity.kt
+│           ├── BlockerService.kt
+│           ├── CallLogReader.kt
+│           ├── GetBlockList.kt
+│           ├── MyFirebaseMessagingService.kt
+│           ├── OutgoingService.kt
+│           └── Utils.kt
+├── test/
+├── pubspec.yaml
+└── README.md
 ```
 
-📂 Clone the Repository
------------------------
-```bash
-git clone https://github.com/<your-username>/spam-blocker.git
-cd spam-blocker
-```
+## Technologies Used
 
-📦 Install Flutter Dependencies
--------------------------------
-```bash
-flutter pub get
-```
+- Flutter and Dart
+- Kotlin and Android SDK
+- Firebase Cloud Messaging
+- REST APIs
+- Shared Preferences and Flutter Secure Storage
 
-🔌 Set Up Firebase
-------------------
-1. Go to Firebase Console: https://console.firebase.google.com
-2. Create a new project and add an Android app.
-3. Download `google-services.json` and place it in `android/app/`.
-4. Enable:
-   - Firebase Authentication
-   - Cloud Firestore
-5. Update `android/build.gradle` and `android/app/build.gradle`.
-6. Add internet permissions in `AndroidManifest.xml`:
-```xml
-<uses-permission android:name="android.permission.INTERNET" />
-<uses-permission android:name="android.permission.READ_PHONE_STATE"/>
-<uses-permission android:name="android.permission.READ_CALL_LOG"/>
-<uses-permission android:name="android.permission.CALL_PHONE"/>
-```
+## Companion Web Application
 
-▶️ Run the App
---------------
-```bash
-flutter run
-```
+The project also includes a [companion web application](https://github.com/Kartik-Bhutra/SCB), developed using Next.js, for managing authorized devices, blocked numbers and user reports.
 
-📁 Project Structure (Simplified)
----------------------------------
-```
-lib/
-├── main.dart
-├── screens/
-│   ├── home_screen.dart
-│   ├── report_screen.dart
-├── services/
-│   ├── firebase_service.dart
-│   ├── call_blocking_service.dart
-android/
-├── app/
-│   ├── src/
-│       ├── main/
-│           ├── kotlin/
-│               ├── com.example.spamblocker.MainActivity.kt
-```
+## Contributions
 
-🔐 Authentication
------------------
-- Auth is handled using the device’s **unique ID**.
-- Only authorized devices (approved by admin) can access core features.
-
-⚙️ Call Blocking (Kotlin)
--------------------------
-The app uses Kotlin to intercept and block calls from numbers present in the local cache of blocked numbers (synced with Firebase).
-
-> ⚠️ Requires runtime permissions and may not work on all Android versions due to system restrictions.
-
-🧑‍💻 Contributing
------------------
-1. Fork the repository.
-2. Create your feature branch: `git checkout -b feature/my-feature`
-3. Commit your changes: `git commit -am 'Add new feature'`
-4. Push to the branch: `git push origin feature/my-feature`
-5. Open a Pull Request.
-
-🧪 Testing
-----------
-Use `flutter test` for unit testing. Manual testing is required for call blocking behavior on physical devices.
-
-📄 License
----------
-This project is licensed under the MIT License. See the LICENSE file for details.
-
-📬 Contact
-----------
-Feel free to raise an issue or reach out via email if you have any questions or feedback.
-
-🙌 Acknowledgements
--------------------
-- Flutter Team
-- Firebase by Google
-- Stack Overflow and GitHub community
+As part of the development team, I worked on the mobile interface, native Android integration, backend communication, blacklist synchronization and device authorization workflows.
